@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Swarms | Multi-Language Dubbing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1 class="logo">Agent <span>Swarms</span></h1>
+            <p class="subtitle">Creative Production Operating System for Multilingual India</p>
+        </header>
+
+        <main>
+            <section class="config-panel">
+                <div class="input-group">
+                    <label for="script">Script Content</label>
+                    <textarea id="script" placeholder="Enter your script here..."></textarea>
+                </div>
+                
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="language">Target Language</label>
+                        <select id="language">
+                            <option value="Hindi">Hindi</option>
+                            <option value="Tamil">Tamil</option>
+                            <option value="Telugu">Telugu</option>
+                            <option value="Bengali">Bengali</option>
+                            <option value="Malayalam">Malayalam</option>
+                            <option value="Kannada">Kannada</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="tone">Tone</label>
+                        <select id="tone">
+                            <option value="enthusiastic">Enthusiastic</option>
+                            <option value="formal">Formal</option>
+                            <option value="colloquial">Colloquial (Bollywood-style)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="run-btn" class="primary-btn">Initialize Swarm</button>
+            </section>
+
+            <section id="results-panel" class="results-panel hidden">
+                <div class="status-bar">
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-fill"></div>
+                    </div>
+                    <p id="status-text">Ready</p>
+                </div>
+
+                <div class="pipeline-viz">
+                    <div class="node" id="node-translator">Translator</div>
+                    <div class="connector"></div>
+                    <div class="node" id="node-voice">Voice Gen</div>
+                    <div class="connector"></div>
+                    <div class="node" id="node-sync">Sync</div>
+                    <div class="connector"></div>
+                    <div class="node" id="node-subtitle">Subtitles</div>
+                    <div class="connector"></div>
+                    <div class="node" id="node-compliance">Compliance</div>
+                </div>
+
+                <div class="output-preview">
+                    <h3>Translation Preview</h3>
+                    <div id="translation-preview" class="content-box">Preparing...</div>
+                    
+                    <div class="meta-data">
+                        <div class="meta-item">
+                            <span class="label">Compliance Score:</span>
+                            <span id="score-val">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Status:</span>
+                            <span id="final-status">Idle</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

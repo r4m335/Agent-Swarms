@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-dotenv
+google-generativeai
+langchain
+langgraph
+pydantic
+ffmpeg-python
+moviepy
+pydub
+requests
+aiohttp
+srt
+openai
+jinja2
+python-multipart
