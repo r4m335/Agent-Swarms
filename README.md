@@ -55,14 +55,19 @@ Requires **Python 3.9+** and **FFmpeg**.
 ```bash
 # Initialize environment
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+.venv\Scripts\activate  # On Windows
+source .venv/bin/activate  # On macOS/Linux
 
-# Install dependencies (pinned for stability)
+# Install dependencies
 pip install -r requirements.txt
 ```
 
+> [!TIP]
+> If `pip install` hangs on large packages like `langchain`, try installing them individually:
+> `pip install langchain==0.1.13 langgraph==0.0.30`
+
 ### 2. Configure API Keys
-Copy the template and add your keys (Gemini is used for core translation).
+Copy the template and add your keys (Gemini, OpenRouter, and ElevenLabs are supported).
 ```bash
 cp .env.template .env
 ```
@@ -78,6 +83,18 @@ Open [http://localhost:8000](http://localhost:8000) for the premium visual contr
 ```bash
 python main.py
 ```
+
+---
+
+## 📂 Project Structure
+
+- `agents/`: Specialized AI agents (Translator, Voice, etc.)
+- `core/`: The orchestration engine and state management.
+- `layers/`: Pipeline segments (Ingestion, Delivery, etc.)
+- `static/`: Frontend dashboard files.
+- `data/`: Input and output storage.
+- `server.py`: FastAPI backend and static file server.
+- `main.py`: CLI entry point for orchestration.
 
 ---
 

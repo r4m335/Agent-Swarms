@@ -146,3 +146,6 @@ cython_debug/
 data/outputs/
 data/inputs/sample.mp4
 static/temp/
+pip_list.txt
+.gemini/
+*.log
