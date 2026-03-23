@@ -2,55 +2,89 @@
 
 **Creative Production Operating System for Multilingual India**
 
-Agent Swarms is a vertical SaaS orchestration layer built for highly complex multi-language video dubbing and adaptation. It moves beyond literal translation by utilizing specialized agent swarms that handle cultural context, tone preservation, and regional compliance.
+Agent Swarms is a vertical SaaS orchestration layer designed to handle the linguistic and cultural complexity of India's media landscape. It uses a "Deterministic Pipeline + Agent Fallback" model to bridge the gap between literal translation and localized creative content.
 
-## 🚀 Features
+---
 
-- **Multi-Language Script Engine**: Context-aware translation for Hindi, Tamil, Telugu, Malayalam, Kannada, and Bengali.
-- **Agent Orchestration**: DAG-based workflow engine that coordinates specialized agents.
-- **Regional Compliance**: Integrated ASCI (Advertising Standards Council of India) validation.
-- **Voice & Sync**: Controllable synthetic voice generation and automated FFmpeg-based audio/video synchronization.
-- **Modern Dashboard**: Premium glassmorphism UI for real-time pipeline monitoring.
+## 🏗️ Architecture
 
-## 🛠️ Project Structure
+The system is built on three core pillars: **Agents**, **Layers**, and the **Orchestration Core**.
 
-- `core/`: Direct Acyclic Graph (DAG) orchestration engine.
-- `agents/`: Specialized AI agents (Translator, Voice, Sync, Subtitle, Compliance).
-- `layers/`: Pipeline logic for Ingestion, Orchestration, Validation, and Delivery.
-- `static/`: Modern Vanilla JS dashboard.
-- `data/`: Inbound assets and generated outputs.
+### 1. Agents
+Narrow, specialized units of work.
+- **TranslatorAgent**: Context-aware linguistic conversion.
+- **VoiceGeneratorAgent**: Synthetic voice generation and cloning.
+- **SyncAgent**: Precise audio-visual alignment (Lip-sync ready).
+- **SubtitleAgent**: Localized script time-coding.
+- **ComplianceAgent**: Regional legal and standard (ASCI) validation.
 
-## 🏁 Quick Start
+### 2. Layers
+Structural segments that manage the data flow.
+- **Ingestion**: Script segmentation and video metadata extraction.
+- **Orchestration**: Task graph execution and state management.
+- **Validation**: QA loops and human-in-the-loop triggers.
+- **Delivery**: Multi-format export and API delivery.
 
-### 1. Prerequisites
-- Python 3.9+
-- FFmpeg installed in your system PATH.
+### 3. Orchestration Core
+A DAG-based engine that handles routing, retries, and state memory across the entire swarm.
 
-### 2. Setup
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure API Keys (Gemini, ElevenLabs, etc.)
-cp .env.template .env # Update with your keys
+```mermaid
+graph TD
+    A[Ingestion Layer] --> B[Orchestration Engine]
+    B --> C{Agent Swarm}
+    C --> D[Translator]
+    C --> E[Voice Gen]
+    C --> F[Sync]
+    D --> G[Compliance Layer]
+    E --> G
+    F --> G
+    G --> H[Delivery Layer]
+    
+    subgraph "Validation Loop"
+    G -.->|Fail| B
+    end
 ```
 
-### 3. Run the Pipeline
+---
+
+## 🏁 Quickstart (Run in 2 Minutes)
+
+### 1. Environment Setup
+Requires **Python 3.9+** and **FFmpeg**.
+
+```bash
+# Initialize environment
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install dependencies (pinned for stability)
+pip install -r requirements.txt
+```
+
+### 2. Configure API Keys
+Copy the template and add your keys (Gemini is used for core translation).
+```bash
+cp .env.template .env
+```
+
+### 3. Launch the Platform
+**Web Dashboard (Recommended):**
+```bash
+python server.py
+```
+Open [http://localhost:8000](http://localhost:8000) for the premium visual control panel.
+
 **CLI Mode:**
 ```bash
 python main.py
 ```
 
-**Web Dashboard Mode:**
-```bash
-python server.py
-```
-Then navigate to `http://localhost:8000`.
+---
 
-## 📈 Roadmap
-- **Phase 2**: Multi-language batch processing & Enhanced Compliance score.
-- **Phase 3**: AI-driven Lip-Sync (Wav2Lip) adaptation.
-- **Phase 4**: Fine-tuned Indian linguistic datasets.
+## 🛠️ Developer Experience
+- **Package Management**: Managed via `pyproject.toml`.
+- **Linting**: Recommended tool is `ruff`.
+- **Testing**: Run `pytest` for unit and integration tests.
 
 ## 📄 License
-MIT
+MIT License. See [LICENSE](LICENSE) for details.

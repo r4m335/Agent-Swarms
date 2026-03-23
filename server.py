@@ -24,7 +24,16 @@ class PipelineRequest(BaseModel):
     target_language: str = "Hindi"
     tone: str = "enthusiastic"
 
-@app.post("/api/run")
+class ApiResponse(BaseModel):
+    status: str
+    message: str
+    data: Dict[str, Any] = {}
+
+@app.get("/health", response_model=ApiResponse)
+async def health_check():
+    return ApiResponse(status="healthy", message="Agent Swarm Server is running", data={"version": "0.1.0"})
+
+@app.post("/api/run", response_model=Dict[str, str])
 async def run_pipeline(request: PipelineRequest, background_tasks: BackgroundTasks):
     job_id = str(uuid.uuid4())
     jobs[job_id] = {"status": "pending", "progress": [], "result": {}}
